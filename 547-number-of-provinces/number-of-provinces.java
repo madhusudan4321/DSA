@@ -17,7 +17,7 @@ class Solution {
         int m = isConnected[0].length;
         for(int i=0;i<n;i++){
             for(int j=0;j<m;j++){
-                if(isConnected[i][j]==1){
+                if(isConnected[i][j]==1 && i!=j){
                     adj.get(i).add(j);
                     adj.get(j).add(i);
                 }
