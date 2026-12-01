@@ -1,6 +1,6 @@
 class Solution {
     void dfs(int u,ArrayList<ArrayList<Integer>>adj,boolean[]vis){
-        vis[u]=true;
+        vis[u] = true;
         for(int v:adj.get(u)){
             if(!vis[v]){
                 dfs(v,adj,vis);
@@ -10,6 +10,7 @@ class Solution {
     public int findCircleNum(int[][] isConnected) {
         ArrayList<ArrayList<Integer>>adj = new ArrayList<>();
         int n = isConnected.length;
+        boolean[]vis = new boolean[n+1];
         for(int i=0;i<n;i++){
             adj.add(new ArrayList<>());
         }
@@ -22,13 +23,12 @@ class Solution {
                 }
             }
         }
-        boolean[]vis = new boolean[n+1];
         int count = 0;
         for(int i=0;i<n;i++){
             if(!vis[i]){
-                count++;
                 dfs(i,adj,vis);
-            } 
+                count++;
+            }
         }
         return count;
     }
