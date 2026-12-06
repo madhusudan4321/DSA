@@ -20,7 +20,7 @@ class Solution {
                 int wt = e.weight;
                 if(dist[v]>dist[u]+wt){
                     dist[v] = dist[u]+wt;
-                    pq.add(new Pair(v,dist[v]));
+                    pq.add(new Pair(v,wt));
                 }
             }
         }
