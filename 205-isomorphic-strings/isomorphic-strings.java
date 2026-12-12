@@ -5,9 +5,7 @@ class Solution {
         for(int i=0;i<s.length();i++){
             if(mp.containsKey(s.charAt(i)) && mp.get(s.charAt(i))==t.charAt(i)){
                 continue;
-            }else if((mp.containsKey(s.charAt(i)) && mp.get(s.charAt(i))!=t.charAt(i))){
-                return false;
-            }else if(mp.containsValue(t.charAt(i))){
+            }else if((mp.containsKey(s.charAt(i)) && mp.get(s.charAt(i))!=t.charAt(i)) || mp.containsValue(t.charAt(i))){
                 return false;
             }
             mp.put(s.charAt(i), t.charAt(i));
