@@ -13,7 +13,7 @@ class Solution {
                 mini = Math.min(mini,i-dq.peekFirst());
                 dq.pollFirst();
             }
-            while(!dq.isEmpty() && prefix[dq.peekLast()]>=prefix[i]){
+            while(!dq.isEmpty() && prefix[dq.peekLast()]>=prefix[i]){// we are doing this because smaller prefix sum which produces larger number and smaller subarray size is better than prefix sum which produces the smaller number(after subtraction) and larger subarray size because it has more chances of satisfying the kth conditon!
                 dq.pollLast();
             }
 
