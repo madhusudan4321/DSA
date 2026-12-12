@@ -1,14 +1,13 @@
 class Solution {
     public boolean rotateString(String s, String goal) {
-        int i = 0;
+        if(s.length()!=goal.length()) return false;
         int n = s.length();
-        while(i<n){
-            s+=s.charAt(0);
-            s = s.substring(1,n+1);
-            i++;
-            if(goal.equals(s)){
-                return true;
+        for(int i=0;i<s.length();i++){
+            int j = 0;
+            while(j<s.length() && s.charAt((i+j)%n) == goal.charAt(j)){
+                j++;
             }
+            if(n==j) return true;
         }
         return false;
     }
