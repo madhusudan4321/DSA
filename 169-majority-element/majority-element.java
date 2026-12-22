@@ -1,15 +1,13 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        HashMap<Integer,Integer>mp = new HashMap<>();
-        int maxi = Integer.MIN_VALUE;
-        int ans = 0;
-        for(int i=0;i<nums.length;i++){
-            mp.put(nums[i],mp.getOrDefault(nums[i],0)+1);
-            if(mp.get(nums[i])>maxi){
-                maxi = mp.get(nums[i]);
-                ans = nums[i];
+        int count = 0;
+        int candidate = 0;
+        for(int num:nums){
+            if(count==0){
+                candidate = num;
             }
+            count+= (num==candidate)?1:-1;
         }
-        return ans;
+        return candidate;
     }
 }
