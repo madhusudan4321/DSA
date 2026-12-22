@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-select e2.unique_id, e1.name
+select unique_id,name
 from Employees e1
-left join employeeuni e2
-on e1.id = e2.id
+left join EmployeeUNI e2
+on e1.id = e2.id;
