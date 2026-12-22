@@ -1,31 +1,25 @@
-class Pair{
-    char ch;
-    int freq;
-    Pair(char ch,int freq){
-        this.ch = ch;
-        this.freq = freq;
-    }
-};
 class Solution {
     public int minDeletion(String s, int k) {
-        PriorityQueue<Pair>pq = new PriorityQueue<>((a,b)->Integer.compare(a.freq,b.freq));
-        HashMap<Character,Integer>mp = new HashMap<>();
+        int []count = new int[26];
+        int dist = 0;
+        Arrays.fill(count,Integer.MAX_VALUE);
         for(int i=0;i<s.length();i++){
-            mp.put(s.charAt(i), mp.getOrDefault(s.charAt(i),0)+1);
+            int ch = s.charAt(i)-'a';
+            if(count[ch]==Integer.MAX_VALUE){
+                dist++;
+                count[ch] = 0;
+            }
+            count[ch]++;
         }
-        for(Map.Entry<Character,Integer>it:mp.entrySet()){
-            pq.add(new Pair(it.getKey(),it.getValue()));
-        }
-        int count = 0;
-        if(mp.size()>k){
+        Arrays.sort(count);
+        int c = 0;
+        if(dist>k){
             int j = 0;
-            while(j<mp.size()-k){
-                Pair it = pq.poll();
-                count+=it.freq;
+            while(j<dist-k){
+                c+=count[j];
                 j++;
             }
-            return count;
         }
-        return 0;
+        return c;
     }
 }
