@@ -3,8 +3,7 @@ class Solution {
         HashMap<Integer,Integer>mp = new HashMap<>();
         for(int i=0;i<nums.length;i++){
             if(mp.containsKey(target-nums[i])){
-                int ans = mp.get(target-nums[i]);
-                return new int[]{ans,i};
+                return new int[]{mp.get(target-nums[i]),i};
             }
             mp.put(nums[i],i);
         }
