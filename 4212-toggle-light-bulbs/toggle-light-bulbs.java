@@ -6,13 +6,11 @@ class Solution {
         for(int i:bulbs){
             bulb[i] = !bulb[i];
         }
-        for(int i:bulbs){
+        for(int i=0;i<101;i++){
             if(bulb[i]){
                 ans.add(i);
-                bulb[i] = false;
             }
         }
-        Collections.sort(ans);
         return ans;
     }
 }
