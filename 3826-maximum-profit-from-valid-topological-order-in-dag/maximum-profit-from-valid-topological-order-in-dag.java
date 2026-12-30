@@ -1,6 +1,6 @@
 class Solution {
     int ans = 0;
-    public void bfs(ArrayList<ArrayList<Integer>>adj,int[]indegree,int []score,int n){
+    public void bitmask(ArrayList<ArrayList<Integer>>adj,int []score,int n){
         int total = 1<<n;
         int []pre = new int[n];
 
@@ -32,7 +32,6 @@ class Solution {
     }
     public int maxProfit(int n, int[][] edges, int[] score) {
         ArrayList<ArrayList<Integer>>adj = new ArrayList<>();
-        int indegree[] = new int[n];
         for(int i=0;i<n;i++){
             adj.add(new ArrayList<>());
         }
@@ -41,9 +40,8 @@ class Solution {
             int v = num[1];
             
             adj.get(u).add(v);
-            indegree[v]++;
         }
-        bfs(adj,indegree,score,n);
+        bitmask(adj,score,n);
         return  ans;
     }
 }
