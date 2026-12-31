@@ -1,13 +1,10 @@
 class Solution {
     public int findCenter(int[][] edges) {
-        int arr[] = new int[1000000];
-        for(int []ed:edges){
-            arr[ed[0]]++;
-            arr[ed[1]]++;
+        int u = edges[0][0];
+        int v = edges[0][1];
+        if(u==edges[1][0] || u==edges[1][1]){
+            return u;
         }
-        if(arr[edges[0][0]]>arr[edges[0][1]]){
-            return edges[0][0];
-        }
-        return edges[0][1];
+        return v;
     }
 }
