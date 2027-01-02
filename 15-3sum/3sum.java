@@ -8,7 +8,6 @@ class Solution {
         while(i<n){
             int j = i+1;
             int k = n-1;
-
             while(j<k){
                 if(i!=j && i!=k && j!=k){
                     int sum = nums[i]+nums[j]+nums[k];
@@ -25,9 +24,7 @@ class Solution {
             }
             i++;
         }
-        for(List<Integer>it:st){
-            ans.add(it);
-        }
+        ans.addAll(st);
         return ans;
     }
 }
