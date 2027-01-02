@@ -3,9 +3,8 @@ class Solution {
         int maxi = -1;
         int secondlar = -1;
         for(int i=0;i<s.length();i++){
-            char ch = s.charAt(i);
-            if(Character.isDigit(ch)){
-                int digit = ch-'0';
+            int digit = s.charAt(i)-'0';
+            if(digit>=0 && digit<=9){
                 if(digit>maxi){
                     secondlar = maxi;
                     maxi = digit;
